@@ -1,4 +1,5 @@
 import type { AuditIssue, AuditReport, RepoContext } from '../types/audit';
+import { checkSetupPresence } from './setupPresence';
 import { checkPackageManager } from './packageManager';
 import { checkScripts } from './scripts';
 import { checkEnvVars } from './envVars';
@@ -6,6 +7,9 @@ import { checkDefaultPort } from './defaultPort';
 
 export function runAllChecks(ctx: RepoContext): AuditReport {
   const issues: AuditIssue[] = [];
+
+  const setupIssue = checkSetupPresence(ctx);
+  if (setupIssue) issues.push(setupIssue);
 
   const { issue: pmIssue, detectedPm } = checkPackageManager(ctx);
   if (pmIssue) issues.push(pmIssue);

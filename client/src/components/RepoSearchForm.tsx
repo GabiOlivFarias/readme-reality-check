@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import { Search, Terminal, XCircle } from 'lucide-react';
+import { Search, Terminal, X, XCircle } from 'lucide-react';
 
 interface RepoSearchFormProps {
   value: string;
@@ -52,6 +52,16 @@ export function RepoSearchForm({
               placeholder="https://github.com/usuario/repositorio ou usuario/repo"
               className="w-full bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none py-2 font-mono"
             />
+            {value && (
+              <button
+                type="button"
+                onClick={() => onChange('')}
+                aria-label="Limpar campo"
+                className="p-1 rounded-md text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
           <button
             type="submit"

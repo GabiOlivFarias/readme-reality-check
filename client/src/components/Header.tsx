@@ -17,7 +17,7 @@ export function Header() {
         </div>
 
         <a
-          href="https://github.com"
+          href="https://github.com/GabiOlivFarias/readme-reality-check?tab=readme-ov-file"
           target="_blank"
           rel="noreferrer"
           className="text-xs text-zinc-400 hover:text-emerald-400 flex items-center gap-1.5 transition-colors"

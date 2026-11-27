@@ -9,7 +9,7 @@ import { IssueList } from './components/IssueList';
 import { SuggestedPatch } from './components/SuggestedPatch';
 
 export function App() {
-  const [repoInput, setRepoInput] = useState('vitejs/vite');
+  const [repoInput, setRepoInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<AuditReport | null>(null);
