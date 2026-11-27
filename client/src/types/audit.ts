@@ -28,3 +28,15 @@ export interface AuditReport {
   issues: AuditIssue[];
   suggestedPatch: string;
 }
+
+export interface AiSemanticIssue {
+  title: string;
+  explanation: string;
+}
+
+export interface AiAuditResult {
+  aiSummary: string;
+  isGeneric: boolean;
+  semanticIssues: AiSemanticIssue[];
+  rewrittenReadme: string;
+}
